@@ -9,6 +9,9 @@ export const site = {
   email: '6meganc@gmail.com',
   linkedin: 'https://www.linkedin.com/in/6meganc/',
   instagram: 'https://www.instagram.com/6rootie/',
+  // Path under public/ (e.g. '/megan-cheng-resume.pdf'). Résumé links in the nav, hero and footer
+  // appear only once this is set.
+  resume: '',
   copyrightYear: 2026,
 };
 
@@ -80,5 +83,5 @@ export const projects: Project[] = [
 export const caseStudyProjects = projects.filter((p) => !p.comingSoon);
 
 // Homepage "Selected work", in display order. Everything else is on the Work page.
-export const featuredSlugs = ['canadian-tire', 'chatalog-ai', 'nurture-seed'];
+export const featuredSlugs = ['canadian-tire', 'chatalog-ai', 'flavorbyte'];
 export const featuredProjects = featuredSlugs.map((slug) => projects.find((p) => p.slug === slug)!);

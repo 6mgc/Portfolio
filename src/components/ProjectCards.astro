@@ -27,7 +27,11 @@ const shown = source.filter((p) => p.slug !== exclude);
             p.comingSoon ? (
               <div class="card__soon-thumb">
                 <span class="soon-sticker">
-                  <span class="soon-sticker__emoji" aria-hidden="true">🌱</span>
+                  <svg class="soon-sticker__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24 42V24" />
+                    <path d="M24 26c0-7 5-12 14-12 0 8-5 13-14 12Z" />
+                    <path d="M24 22c0-6-4-10-12-10 0 7 4 11 12 10Z" />
+                  </svg>
                   <span class="soon-sticker__text">In progress</span>
                 </span>
               </div>
@@ -113,6 +117,7 @@ const shown = source.filter((p) => p.slug !== exclude);
     font-size: clamp(20px, 2vw, 24px);
     line-height: 1.25;
     letter-spacing: -0.01em;
+    text-wrap: balance;
   }
   .card__name {
     font-weight: 700;
@@ -194,9 +199,9 @@ const shown = source.filter((p) => p.slug !== exclude);
     transform: rotate(-8deg);
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
-  .soon-sticker__emoji {
-    font-size: clamp(34px, 4vw, 48px);
-    line-height: 1;
+  .soon-sticker__icon {
+    width: clamp(42px, 4.6vw, 60px);
+    height: auto;
   }
   .soon-sticker__text {
     font-family: var(--font-display);

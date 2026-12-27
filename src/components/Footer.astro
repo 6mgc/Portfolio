@@ -10,6 +10,19 @@ const links = [
 
 <footer class="footer">
   <div class="container">
+    <div class="footer__invite">
+      <h2 class="footer__title">Open to product design roles. <span class="accent">Let's talk.</span></h2>
+      <div class="footer__actions">
+        <a class="footer__email" href={`mailto:${site.email}`}>{site.email}</a>
+        {
+          site.resume && (
+            <a class="cta cta--on-dark" href={site.resume} target="_blank" rel="noopener" data-no-iris>
+              Résumé <span class="cta__arrow" aria-hidden="true">↗</span>
+            </a>
+          )
+        }
+      </div>
+    </div>
     <ul class="footer__links">
       {
         links.map((l) => (
@@ -60,7 +73,40 @@ const links = [
     background: var(--footer-bg);
     color: var(--footer-ink);
     border-top: 1px solid var(--footer-line);
-    padding: 56px 0 40px;
+    padding: clamp(64px, 9vw, 112px) 0 40px;
+  }
+  .footer__invite {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .footer__title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .footer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+  }
+  .footer__email {
+    color: var(--footer-ink);
+    font-size: clamp(17px, 1.6vw, 20px);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+    transition: color 0.15s;
+  }
+  .footer__email:hover,
+  .footer__email:focus-visible {
+    color: var(--accent);
   }
   .footer__links {
     display: flex;

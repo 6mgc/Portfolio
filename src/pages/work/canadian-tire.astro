@@ -83,7 +83,6 @@ const quotes = [
   <section class="head">
     <div class="container">
       <a class="back" href="/work">← All work</a>
-      <p class="eyebrow">Case study · Canadian Tire</p>
       <h1>Boosting retail engagement through <strong>personalized <span class="accent">deals</span></strong></h1>
       <dl class="meta">
         {
@@ -105,7 +104,7 @@ const quotes = [
   <!-- 2. Challenges -->
   <section class="section">
     <div class="container split">
-      <p class="eyebrow">01 · The challenges</p>
+      <h2 class="section-title">The challenges</h2>
       <div>
         <p class="lead">
           The retail market is shifting toward AI-driven personalization, and Canadian Tire has a vision to fully
@@ -133,7 +132,7 @@ const quotes = [
   <!-- 3. Results -->
   <section class="section">
     <div class="container split">
-      <p class="eyebrow">02 · The results</p>
+      <h2 class="section-title">The results</h2>
       <div class="stack">
         <div class="results">
           <Metric id="conversionLift" size="lg" />
@@ -153,7 +152,7 @@ const quotes = [
   <!-- 4. Research & discovery -->
   <section class="section">
     <div class="container split">
-      <p class="eyebrow">03 · Research &amp; discovery</p>
+      <h2 class="section-title">Research &amp; discovery</h2>
       <div class="stack">
         <p class="todo">[How the problems were found: analytics, session recordings, support tickets.]</p>
         <h3>Options considered</h3>
@@ -166,7 +165,7 @@ const quotes = [
   <!-- 5. Team & role -->
   <section class="section">
     <div class="container split">
-      <p class="eyebrow">04 · Team &amp; role</p>
+      <h2 class="section-title">Team &amp; role</h2>
       <div class="stack">
         <p class="todo">[Squad size and makeup (PM, engineers, data, marketing).]</p>
         <p class="todo">[What you owned end-to-end vs. what you contributed to.]</p>
@@ -177,7 +176,7 @@ const quotes = [
   <!-- 6. Strategy: smart components -->
   <section class="section">
     <div class="container split">
-      <p class="eyebrow">05 · The strategy</p>
+      <h2 class="section-title">The strategy</h2>
       <div class="stack">
         <p class="lead">Architecting a <strong>1:1 personalized</strong> shopping journey.</p>
         <p class="sub">
@@ -185,10 +184,9 @@ const quotes = [
           tailored, intuitive experience for every authenticated user.
         </p>
         {
-          components.map((c, i) => (
+          components.map((c) => (
             <article class="component">
               <div class="component__text">
-                <span class="eyebrow">0{i + 1}</span>
                 <h3>{c.name}</h3>
                 <p>{c.what}</p>
                 <p class="sub">{c.why}</p>
@@ -205,7 +203,7 @@ const quotes = [
   <section class="section">
     <div class="container split">
       <!-- Brief: move before the strategy section if testing shaped the final designs; otherwise keep as validation. -->
-      <p class="eyebrow">06 · Validation</p>
+      <h2 class="section-title">Validation</h2>
       <div class="stack">
         <p class="lead">
           Usability testing confirmed that personalization <strong>reduced friction</strong> and increased perceived
@@ -230,7 +228,7 @@ const quotes = [
   <!-- 8. Summary + next steps -->
   <section class="section">
     <div class="container split">
-      <p class="eyebrow">07 · Summary</p>
+      <h2 class="section-title">Summary</h2>
       <div class="stack">
         <!-- The revenue and conversion figures here repeat src/data/metrics.ts: update both together. -->
         <p>
@@ -249,7 +247,7 @@ const quotes = [
   <!-- 9. More work -->
   <section class="section">
     <div class="container">
-      <p class="eyebrow">More work</p>
+      <h2 class="section-title">More work</h2>
       <ProjectCards exclude="canadian-tire" layout={3} />
     </div>
   </section>
