@@ -19,6 +19,15 @@ const isCurrent = (href: string) => href === path || (href === '/work' && path.s
             </li>
           ))
         }
+        {
+          site.resume && (
+            <li>
+              <a href={site.resume} data-label="Résumé" target="_blank" rel="noopener" data-no-iris>
+                Résumé
+              </a>
+            </li>
+          )
+        }
       </ul>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">

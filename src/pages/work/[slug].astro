@@ -53,7 +53,6 @@ const sections = cs?.flow
   <section class="head">
     <div class="container">
       <a class="back" href="/work">← All work</a>
-      <p class="eyebrow">Case study · {project.name}</p>
       <h1>{project.name}</h1>
       {cs?.headline && <p class="headline">{cs.headline}</p>}
       {cs?.subhead && <p class="subhead">{cs.subhead}</p>}
@@ -92,9 +91,7 @@ const sections = cs?.flow
     sections.map((s, i) => (
       <section class="section">
         <div class="container split">
-          <p class="eyebrow">
-            0{i + 1} · {s.title}
-          </p>
+          <h2 class="section-title">{s.title}</h2>
           <div class="stack">
             {s.metrics && cs?.metrics && (
               <div class="metrics">
@@ -139,7 +136,7 @@ const sections = cs?.flow
 
   <section class="section">
     <div class="container">
-      <p class="eyebrow">More work</p>
+      <h2 class="section-title">More work</h2>
       <ProjectCards exclude={project.slug} layout={3} />
     </div>
   </section>
