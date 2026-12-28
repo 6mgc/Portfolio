@@ -2,7 +2,6 @@
 /*
  * Site-wide motion and interaction layer.
  * - Custom cursor (desktop, fine pointers only): an orange dot that tightens over links and buttons.
- * - Magnetic buttons: CTAs and icon buttons lean toward the pointer.
  * - Scroll reveals: content rises in as it enters the viewport; big numbers count up.
  * - Easter eggs: a console note, and a shutter flash after clicking the header name 5 times.
  * Everything is progressive: without JS, or with reduced motion, the page is complete and static.
@@ -61,12 +60,6 @@
   .cursor.is-text .cursor__dot,
   .cursor.is-hidden .cursor__dot {
     opacity: 0;
-  }
-
-  /* ---------- Magnetic ---------- */
-  [data-magnetic] {
-    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-    will-change: transform;
   }
 
   /* ---------- Scroll reveals (only on elements the script marks) ---------- */
@@ -168,23 +161,6 @@
       requestAnimationFrame(tick);
     };
     tick();
-
-    /* ---------- Magnetic buttons ---------- */
-    const magnets = () =>
-      document.querySelectorAll<HTMLElement>('.cta:not(.cta--pending), .theme-toggle, [data-magnetic]').forEach((el) => {
-        if (el.dataset.magnetBound) return;
-        el.dataset.magnetBound = '1';
-        el.setAttribute('data-magnetic', '');
-        el.addEventListener('pointermove', (e) => {
-          const r = el.getBoundingClientRect();
-          const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-          const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-          el.style.transform = `translate(${dx * 10}px, ${dy * 8}px)`;
-        });
-        el.addEventListener('pointerleave', () => (el.style.transform = ''));
-      });
-    magnets();
-    new MutationObserver(magnets).observe(document.querySelector('main')!, { childList: true, subtree: true });
   }
 
   /* ---------- Count-ups ---------- */
