@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import StatusPill from '../components/StatusPill.astro';
+import HeroGrid from '../components/HeroGrid';
 import ProjectCards from '../components/ProjectCards.astro';
 import { metrics } from '../data/metrics';
 import { site } from '../data/site';
@@ -38,6 +39,10 @@ const principles = [
 <Base>
   <!-- Hero -->
   <section class="hero">
+    <!-- Decorative dot grid behind the headline; reacts to the cursor. -->
+    <div class="hero__grid" aria-hidden="true">
+      <HeroGrid client:visible />
+    </div>
     <div class="container">
       <StatusPill />
       <h1 class="hero__title" aria-label={headline.map((h) => h.w).join(' ')}>
@@ -123,7 +128,25 @@ const principles = [
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
     padding: clamp(48px, 6vw, 88px) 0 clamp(24px, 4vw, 48px);
+  }
+  /* Fills the hero behind the copy; the grid fades out at its edges into the page. */
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* Clear the dots around the supporting paragraph so the smaller text stays easy to read. */
+    --clear: radial-gradient(ellipse 30% 17% at 24% 85%, transparent 55%, #000 100%);
+    -webkit-mask-image: var(--clear);
+    mask-image: var(--clear);
+  }
+  @media (max-width: 720px) {
+    .hero__grid {
+      --clear: radial-gradient(ellipse 75% 16% at 50% 72%, transparent 55%, #000 100%);
+    }
   }
   .hero__title {
     font-size: clamp(40px, 7vw, 96px);

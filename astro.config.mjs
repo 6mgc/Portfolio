@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 
 export default defineConfig({
   // TODO: set to the live address (e.g. 'https://megancheng.com') once the domain is connected.
@@ -8,4 +9,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
+  // React only for the hero's dot grid (src/components/HeroGrid.tsx), hydrated as an island.
+  integrations: [react()],
 });
