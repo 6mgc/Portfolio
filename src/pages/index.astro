@@ -81,14 +81,10 @@ const principles = [
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">Selected work</h2>
+        <a class="cta" href="/work">See more work <span class="cta__arrow" aria-hidden="true">→</span></a>
       </div>
 
-      <ProjectCards>
-        <!-- Fills the grid cell next to Nurture Seed. -->
-        <div class="more-work">
-          <a class="cta" href="/work">See more work <span class="cta__arrow" aria-hidden="true">→</span></a>
-        </div>
-      </ProjectCards>
+      <ProjectCards />
     </div>
   </section>
 
@@ -118,7 +114,7 @@ const principles = [
           Hi, I'm Megan. Hong Kong-born, Toronto-based. At Canadian Tire, I learned that good design
           has to move the <strong>P&amp;L</strong>, not just a usability score.
         </p>
-        <p class="about__sub">Open to product design roles in retail, banking, and AI product.</p>
+        <p class="about__sub">Open to product design roles in retail, banking, and AI product</p>
         <a class="cta" href="/about">More about me <span class="cta__arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -127,7 +123,7 @@ const principles = [
 
 <style>
   .hero {
-    padding: clamp(64px, 12vw, 160px) 0 clamp(24px, 4vw, 48px);
+    padding: clamp(48px, 6vw, 88px) 0 clamp(24px, 4vw, 48px);
   }
   .hero__title {
     font-size: clamp(40px, 7vw, 96px);
@@ -211,22 +207,14 @@ const principles = [
     flex-basis: 100%;
   }
 
-  .more-work {
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-  }
-  @media (max-width: 800px) {
-    .more-work {
-      justify-content: flex-start;
-    }
-  }
   .section-head {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
+    gap: 16px;
     margin-bottom: 32px;
   }
-
 
   .principles {
     list-style: none;
